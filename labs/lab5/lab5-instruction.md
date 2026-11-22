@@ -1,5 +1,12 @@
 # Cloud Lab 5 — AWS Database Lab
 
+| Item | Details |
+|---|---|
+| Work | Individual, in your own AWS Academy Learner Lab |
+| Region | US East (N. Virginia) `us-east-1` |
+| Technologies | Amazon EC2, Amazon S3, Amazon RDS for MySQL, Amazon Aurora MySQL, Amazon DynamoDB |
+| Submit | `cc-lab-YOUR_ID/lab5/` in your GitHub repository `CC-GIC-YOUR_ID`: `README.md` and 9 screenshots (plus 1 optional) |
+
 **Amazon Web Services (AWS)** provides database services that allow you to efficiently store, manage, and retrieve data. This Cloud Lab focuses on equipping you with the skills needed to work with various AWS database solutions, including **Amazon RDS**, **Amazon Aurora**, and **DynamoDB**. You’ll learn how to create, configure, and integrate these databases with applications, enabling you to build scalable and reliable data-driven systems.
 
 Firstly, you’ll create an **EC2** instance and set it up to host a social media application. Following this, you’ll work on integrating the application with various database services like **RDS**, **Aurora**, and **DynamoDB**. This hands-on experience will provide valuable insights into the seamless interaction between your application and different database systems.
@@ -9,6 +16,23 @@ After completing this Cloud Lab, you’ll be well-equipped to leverage your know
 The following is the high-level architecture diagram of the final infrastructure that you will build in this Cloud Lab:
 
 ![High-level architecture diagram of the final infrastructure](figures/original-p01.png)
+
+## Screenshots in this lab
+
+| File | Section | What it shows |
+|---|---|---|
+| `01-security-group.png` | Create a Security Group | `aws-database-options-security-group` with its inbound rules (SSH port 22, Custom TCP ports `8000` and `5173`) and its outbound rule |
+| `02-ec2-running.png` | Launch an EC2 Instance | `aws-database-options-lab-instance` *Running*, with `aws-database-options-security-group` attached |
+| `03-s3-bucket.png` | Create an S3 Bucket | Your `clab-imagestore-…` bucket's **Permissions** tab: public access settings and the bucket policy |
+| `04-rds-sql.png` | Create an RDS DB Instance | `aws-dbo-sql` *Available*, with its endpoint visible |
+| `05-aurora-cluster.png` | Create an Aurora DB Instance | The `aws-dbo-aurora` cluster *Available*, with its writer and reader endpoints visible |
+| `06-dynamodb-table.png` | Create a DynamoDB Table | The `posts` table *Active*, with its partition key `post_id` |
+| `07-app-start.png` | Start the application | The EC2 instance terminal after `npm start`, showing that the application started |
+| `08-app-browser.png` | Start the application | The application in your browser at `http://<Public_IP_of_EC2>:5173`, with the address bar visible |
+| `09-final-infrastructure.png` | Start the application | One collage of the EC2 instance, security group, RDS and Aurora databases, DynamoDB table and S3 bucket |
+| `10-signup-post.png` *(optional)* | Start the application | The signup or login page and a sample post |
+
+Every console screenshot must show your Learner Lab user name at the top-right. Never show your database password or the AWS access key, secret key or session token.
 
 ## Getting Started
 
@@ -119,6 +143,8 @@ Our **EC2** will host the frontend and backend of the application. The applicati
   - Enter `Name` as the key and `aws-database-options-security-group` as the value.
 - Once you finish the steps above, click the “Create security group” button.
 
+> 📸 **Screenshot `01-security-group.png`:** `aws-database-options-security-group` with its **Inbound rules** (SSH port 22, Custom TCP ports `8000` and `5173`) and its **Outbound rules**. If both do not fit in one window, show the inbound rules and keep the outbound rule visible below them.
+
 ## Launch an EC2 Instance
 
 **Amazon Elastic Compute Cloud (EC2)** provides resizable compute capacity in the cloud. It allows users to run virtual servers, known as instances, for various computing tasks. **EC2** offers a secure, flexible, and scalable solution, enabling businesses to easily deploy, manage, and scale applications without investing in physical hardware.
@@ -182,6 +208,8 @@ cd /DatabaseOptions && source venv/bin/activate && pip install fastapi "fastapi[
 
 Finally, click the “View instances” button to return to the “Instances” page. Wait a few minutes until the “Instance state” of our newly launched instance changes to “Running” before proceeding ahead.
 
+> 📸 **Screenshot `02-ec2-running.png`:** `aws-database-options-lab-instance` selected in the **Instances** list, state *Running*, with the **Security** tab showing `aws-database-options-security-group`.
+
 ## Create an S3 Bucket
 
 **AWS Simple Storage Service (S3)** is one of the storage services provided by AWS. **S3** commonly stores data, including images, web application content, backups, logs, etc. Each **S3** bucket has a globally unique name and isn’t publicly accessible by default.
@@ -228,6 +256,8 @@ Follow the steps below to create and attach a **resource-based policy** to the *
 
 - Replace `<ARN>` in **line 8** with the **Amazon Resource Name (ARN)** of your bucket. You can find the ARN just above the editor.
 - Click the “Save changes” button.
+
+> 📸 **Screenshot `03-s3-bucket.png`:** your `clab-imagestore-…` bucket's **Permissions** tab, with “Block all public access” *Off* and the bucket policy visible.
 
 ## Create an RDS DB Instance
 
@@ -281,6 +311,8 @@ Follow the steps below to create a **MySQL** **DB instance** using **RDS**:
 - Make sure the “Enable deletion protection” and the “Enable encryption” options are unchecked. Leave everything else as it is in this section.
 - Click the “Create database” button to launch the **DB instance**. Wait for the instance to be created, which may take a few minutes.
 - Click the name of the newly created instance. Copy the **endpoint** from the “Connectivity & security” section and save it for later use when connecting to this instance.
+
+> 📸 **Screenshot `04-rds-sql.png`:** `aws-dbo-sql` with status *Available* and its **endpoint** visible in the “Connectivity & security” tab.
 
 ## Connect to the Database and Create a Table
 
@@ -369,6 +401,8 @@ Follow the steps below to create an **Aurora DB** instance:
 
 This process will take some time to complete. On the “Databases” dashboard, we’ll see the **Aurora** cluster. We’ll have to wait until the “Status” column for the cluster and the instance becomes **Available**. Once the database is ready, click the `aws-dbo-aurora` option and locate the **AuroraDB** **writer and reader host endpoints** in the “Endpoints” section. Be sure to save these, as we will use them later.
 
+> 📸 **Screenshot `05-aurora-cluster.png`:** the `aws-dbo-aurora` cluster with status *Available* and its **writer and reader endpoints** visible in the “Endpoints” section.
+
 ## Connect and Test the DB
 
 Now that everything is set up, we’ll look at how to connect to the **DB instance** using **EC2** and create a table to store the user information. After completing this task, the provisioned infrastructure will be as follows:
@@ -433,6 +467,8 @@ Let’s create a **DynamoDB** table using the **AWS Management Console**. Follow
 - Let the other settings remain as they are, and click the “Create table” button.
 
 We’ll be redirected to the “Tables” page. Our new “posts” table should be visible in the list with the status “Creating.” This status should change to “Active” in a few seconds.
+
+> 📸 **Screenshot `06-dynamodb-table.png`:** the `posts` table with status *Active* and its **partition key** `post_id (String)` visible.
 
 ## Putting It All Together
 
@@ -758,6 +794,12 @@ Once the application runs, you can access the application at `http://<Public_IP_
 
 You can start using the application once you have signed up using the link provided in the application.
 
+> 📸 **Screenshots:** `07-app-start.png` (the EC2 instance terminal after `npm start`, showing that the application started) and `08-app-browser.png` (the application in your browser at `http://<Public_IP_of_EC2>:5173`, with the address bar visible).
+>
+> 📸 **Optional screenshot `10-signup-post.png`:** the signup or login page and a sample post you created.
+>
+> 📸 **Screenshot `09-final-infrastructure.png`:** one collage of the resources you created, taken from the **EC2**, **RDS**, **S3** and **DynamoDB** consoles: the **EC2** instance, the security group, the **RDS** and **Aurora** databases, the **DynamoDB** table and the **S3** bucket.
+
 ## Wrap Up
 
 Let’s wrap up this lab with a summary of what we have learned.
@@ -768,84 +810,43 @@ Congratulations on completing this Cloud Lab!
 
 Thank you for following it to the end. We hope this was a fun, interactive, and helpful learning experience. We hope to see you again in another exciting Cloud Lab. From everyone here at Educative, we’re delighted to have you as a valuable member of our learning community.
 
-## Submission
+# Submission
 
-To complete this lab successfully, you will need to take screenshots at specific stages as evidence of your progress. Follow the instructions below to ensure you capture the required screenshots:
+1. Make the lab folder and copy your 9 screenshots (and the optional `10-signup-post.png`) into `images/`:
 
-### 1. Security Group Creation
+   ```bash
+   mkdir -p ~/cc-gic-YOUR_ID/cc-lab-YOUR_ID/lab5/images
+   ```
 
-- **Where to go**:
-  - **AWS Management Console** > **EC2** Dashboard > Security Groups.
-- **What to capture**:
-  - Screenshot of the newly created **security group** (`aws-database-options-security-group`) showing the inbound and outbound rules.
-  - Ensure the rules for SSH (port 22), Custom TCP (ports `8000` and `5173`) are visible.
+2. Copy the [report template](README.md) to `cc-lab-YOUR_ID/lab5/README.md` and fill it in.
+3. Check the structure, and check that **no screenshot or report shows your database password, access key, secret key or session token**:
 
-### 2. EC2 Instance Launch
+   ```text
+   cc-lab-YOUR_ID/
+   └── lab5/
+       ├── README.md
+       └── images/
+           ├── 01-security-group.png
+           ├── 02-ec2-running.png
+           ├── 03-s3-bucket.png
+           ├── 04-rds-sql.png
+           ├── 05-aurora-cluster.png
+           ├── 06-dynamodb-table.png
+           ├── 07-app-start.png
+           ├── 08-app-browser.png
+           ├── 09-final-infrastructure.png
+           └── 10-signup-post.png        # optional
+   ```
 
-- **Where to go**:
-  - **AWS Management Console** > **EC2** Dashboard > Instances.
-- **What to capture**:
-  - Screenshot of the running **EC2** instance (`aws-database-options-lab-instance`).
-  - Ensure the instance state shows "Running" and the **security group** (`aws-database-options-security-group`) is attached.
+4. Commit and push:
 
-### 3. S3 Bucket Creation
+   ```bash
+   cd ~/cc-gic-YOUR_ID
+   git add .
+   git commit -m "Lab 5: AWS databases"
+   git push
+   ```
 
-- **Where to go**:
-  - **AWS Management Console** > **S3** Dashboard.
-- **What to capture**:
-  - Screenshot of the created **S3** bucket (named `clab-imagestore-<unique-suffix>`).
-  - Ensure the bucket's public access settings and permissions (**bucket policy**) are visible.
+5. Check on GitHub that `lab5/README.md` shows all 9 screenshots (10 with the optional one).
 
-### 4. RDS DB Instance Creation
-
-- **Where to go**:
-  - **AWS Management Console** > **RDS** Dashboard > Databases.
-- **What to capture**:
-  - Screenshot of the **RDS** instance (`aws-dbo-sql`) with the status "Available".
-  - Ensure the connectivity details (**endpoint**) are visible.
-
-### 5. Aurora DB Instance Creation
-
-- **Where to go**:
-  - **AWS Management Console** > **RDS** Dashboard > Databases.
-- **What to capture**:
-  - Screenshot of the **Aurora** cluster (`aws-dbo-aurora`) with the status "Available".
-  - Ensure the **writer and reader endpoints** are visible.
-
-### 6. DynamoDB Table Creation
-
-- **Where to go**:
-  - **AWS Management Console** > **DynamoDB** Dashboard > Tables.
-- **What to capture**:
-  - Screenshot of the **DynamoDB** table (`posts`) with the status "Active".
-  - Ensure the table's **partition key** (`post_id`) is visible.
-
-### 7. Application Configuration and Testing
-
-- **Where to go**:
-  - **EC2** Instance Terminal (after connecting via **EC2** Instance Connect).
-- **What to capture**:
-  - Screenshot of the terminal showing the successful execution of the commands to start the application (e.g., `npm start`).
-  - Screenshot of the application running in your browser at `http://<Public_IP_of_EC2>:5173`.
-  - Optional: Screenshot of the application's signup/login page and a sample post creation.
-
-### 8. Final Infrastructure
-
-- **Where to go**:
-  - **AWS Management Console** > **EC2**, **RDS**, **S3**, and **DynamoDB** dashboards.
-- **What to capture**:
-  - A collage or series of screenshots showing all the resources created:
-    - **EC2** instance.
-    - Security group.
-    - **RDS** and **Aurora** databases.
-    - **DynamoDB** table.
-    - **S3** bucket.
-
-### Submission Guidelines
-
-1. Save all screenshots in a single document (e.g., PDF or Word file).
-2. Label each screenshot clearly (e.g., "Security Group Rules" or "Aurora DB Status").
-3. Ensure all critical details (resource names, statuses, endpoints, etc.) are visible in the screenshots.
-4. Submit the document as instructed by your lab facilitator.
-
-> **Note:** If you encounter any issues or error messages during the lab, include screenshots of those as well for troubleshooting purposes.
+> **Note:** If you met an error message during the lab, add its screenshot to the report's "Errors and troubleshooting" section, with what you did about it.

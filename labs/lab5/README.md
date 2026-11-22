@@ -57,15 +57,17 @@ The application running in your browser at `http://<Public_IP_of_EC2>:5173`, wit
 
 ![Application in the browser](images/08-app-browser.png)
 
-Optional: the signup or login page and a sample post. Delete the image line below if you did not take this screenshot.
-
-![Signup and sample post](images/10-signup-post.png)
-
 ## 8. Final Infrastructure
 
 One collage of the resources you created: EC2 instance, security group, RDS and Aurora databases, DynamoDB table and S3 bucket.
 
 ![Final infrastructure](images/09-final-infrastructure.png)
+
+## Signup and Sample Post (optional)
+
+The signup or login page and a sample post. Delete this section if you did not take this screenshot.
+
+![Signup and sample post](images/10-signup-post.png)
 
 ## Errors and troubleshooting (optional)
 
