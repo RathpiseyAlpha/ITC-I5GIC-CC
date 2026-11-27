@@ -63,9 +63,9 @@ One collage of the resources you created: EC2 instance, security group, RDS and 
 
 ![Final infrastructure](images/09-final-infrastructure.png)
 
-## Signup and Sample Post (optional)
+## 9. Signup and Sample Post
 
-The signup or login page and a sample post. Delete this section if you did not take this screenshot.
+The signup or login page and a sample post you created.
 
 ![Signup and sample post](images/10-signup-post.png)
 

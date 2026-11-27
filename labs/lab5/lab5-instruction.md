@@ -5,7 +5,7 @@
 | Work | Individual, in your own AWS Academy Learner Lab |
 | Region | US East (N. Virginia) `us-east-1` |
 | Technologies | Amazon EC2, Amazon S3, Amazon RDS for MySQL, Amazon Aurora MySQL, Amazon DynamoDB |
-| Submit | `cc-lab-YOUR_ID/lab5/` in your GitHub repository `CC-GIC-YOUR_ID`: `README.md` and 9 screenshots (plus 1 optional) |
+| Submit | `cc-lab-YOUR_ID/lab5/` in your GitHub repository `CC-GIC-YOUR_ID`: `README.md` and 10 screenshots |
 
 **Amazon Web Services (AWS)** provides database services that allow you to efficiently store, manage, and retrieve data. This Cloud Lab focuses on equipping you with the skills needed to work with various AWS database solutions, including **Amazon RDS**, **Amazon Aurora**, and **DynamoDB**. You’ll learn how to create, configure, and integrate these databases with applications, enabling you to build scalable and reliable data-driven systems.
 
@@ -30,7 +30,7 @@ The following is the high-level architecture diagram of the final infrastructure
 | `07-app-start.png` | Start the application | The EC2 instance terminal after `npm start`, showing that the application started |
 | `08-app-browser.png` | Start the application | The application in your browser at `http://<Public_IP_of_EC2>:5173`, with the address bar visible |
 | `09-final-infrastructure.png` | Start the application | One collage of the EC2 instance, security group, RDS and Aurora databases, DynamoDB table and S3 bucket |
-| `10-signup-post.png` *(optional)* | Start the application | The signup or login page and a sample post |
+| `10-signup-post.png` | Start the application | The signup or login page and a sample post |
 
 Every console screenshot must show your Learner Lab user name at the top-right. Never show your database password or the AWS access key, secret key or session token.
 
@@ -796,7 +796,7 @@ You can start using the application once you have signed up using the link provi
 
 > 📸 **Screenshots:** `07-app-start.png` (the EC2 instance terminal after `npm start`, showing that the application started) and `08-app-browser.png` (the application in your browser at `http://<Public_IP_of_EC2>:5173`, with the address bar visible).
 >
-> 📸 **Optional screenshot `10-signup-post.png`:** the signup or login page and a sample post you created.
+> 📸 **Screenshot `10-signup-post.png`:** the signup or login page and a sample post you created.
 >
 > 📸 **Screenshot `09-final-infrastructure.png`:** one collage of the resources you created, taken from the **EC2**, **RDS**, **S3** and **DynamoDB** consoles: the **EC2** instance, the security group, the **RDS** and **Aurora** databases, the **DynamoDB** table and the **S3** bucket.
 
@@ -812,7 +812,7 @@ Thank you for following it to the end. We hope this was a fun, interactive, and 
 
 # Submission
 
-1. Make the lab folder and copy your 9 screenshots (and the optional `10-signup-post.png`) into `images/`:
+1. Make the lab folder and copy your 10 screenshots into `images/`:
 
    ```bash
    mkdir -p ~/cc-gic-YOUR_ID/cc-lab-YOUR_ID/lab5/images
@@ -835,7 +835,7 @@ Thank you for following it to the end. We hope this was a fun, interactive, and 
            ├── 07-app-start.png
            ├── 08-app-browser.png
            ├── 09-final-infrastructure.png
-           └── 10-signup-post.png        # optional
+           └── 10-signup-post.png
    ```
 
 4. Commit and push:
@@ -847,6 +847,6 @@ Thank you for following it to the end. We hope this was a fun, interactive, and 
    git push
    ```
 
-5. Check on GitHub that `lab5/README.md` shows all 9 screenshots (10 with the optional one).
+5. Check on GitHub that `lab5/README.md` shows all 10 screenshots.
 
 > **Note:** If you met an error message during the lab, add its screenshot to the report's "Errors and troubleshooting" section, with what you did about it.
