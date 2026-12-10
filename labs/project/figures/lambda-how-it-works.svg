@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="How an event-driven Lambda function works: something happens, AWS sends an event, Lambda runs your code, the result is written">
+  <title>How an event-driven Lambda function works</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="540" rx="16" fill="#ffffff"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#16202c">How an event-driven Lambda function works</text>
+  <text x="40" y="82" font-size="16" fill="#5f6b7a">Something happens in one AWS service, and AWS starts your function to do one job about it.</text>
+
+  <!-- 1 Something happens -->
+  <rect x="40" y="110" width="250" height="300" rx="12" fill="#f3f8ec" stroke="#7aa116" stroke-width="2"/>
+  <rect x="40" y="110" width="250" height="48" rx="12" fill="#7aa116"/>
+  <rect x="40" y="140" width="250" height="18" fill="#7aa116"/>
+  <text x="56" y="141" font-size="17" font-weight="700" fill="#ffffff">1  Something happens</text>
+  <circle cx="80" cy="200" r="16" fill="none" stroke="#16202c" stroke-width="2"/>
+  <path d="M58 238 Q80 212 102 238" fill="none" stroke="#16202c" stroke-width="2"/>
+  <text x="112" y="200" font-size="15" fill="#16202c">A user uploads</text>
+  <text x="112" y="220" font-size="15" font-weight="700" fill="#16202c">cat.jpg</text>
+  <path d="M165 248 V282" stroke="#5f6b7a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="60" y="292" width="210" height="96" rx="10" fill="#ffffff" stroke="#7aa116" stroke-width="2"/>
+  <text x="76" y="318" font-size="14" fill="#5f6b7a">S3 bucket</text>
+  <text x="76" y="340" font-size="15" font-weight="700" fill="#16202c">team3-uploads-…</text>
+  <text x="76" y="368" font-size="14" font-family="Consolas, Menlo, monospace" fill="#16202c">incoming/cat.jpg</text>
+
+  <path d="M292 260 H326" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 2 AWS sends an event -->
+  <rect x="330" y="110" width="250" height="300" rx="12" fill="#f5f6f8" stroke="#5f6b7a" stroke-width="2"/>
+  <rect x="330" y="110" width="250" height="48" rx="12" fill="#5f6b7a"/>
+  <rect x="330" y="140" width="250" height="18" fill="#5f6b7a"/>
+  <text x="346" y="141" font-size="17" font-weight="700" fill="#ffffff">2  AWS sends an event</text>
+  <text x="346" y="186" font-size="14" fill="#5f6b7a">A JSON message (simplified):</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="13.5" fill="#16202c">
+    <text x="346" y="214">{</text>
+    <text x="358" y="236">"eventName":</text>
+    <text x="370" y="256" fill="#b45309">"ObjectCreated:Put",</text>
+    <text x="358" y="278">"bucket":</text>
+    <text x="370" y="298" fill="#b45309">"team3-uploads-…",</text>
+    <text x="358" y="320">"key":</text>
+    <text x="370" y="340" fill="#b45309">"incoming/cat.jpg",</text>
+    <text x="358" y="362">"size": <tspan fill="#b45309">52310</tspan></text>
+    <text x="346" y="384">}</text>
+  </g>
+
+  <path d="M582 260 H616" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 3 Lambda runs your code -->
+  <rect x="620" y="110" width="250" height="300" rx="12" fill="#fdf3ea" stroke="#ed7100" stroke-width="2"/>
+  <rect x="620" y="110" width="250" height="48" rx="12" fill="#ed7100"/>
+  <rect x="620" y="140" width="250" height="18" fill="#ed7100"/>
+  <text x="636" y="141" font-size="17" font-weight="700" fill="#ffffff">3  Lambda runs your code</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="13.5" fill="#16202c">
+    <text x="636" y="188">def lambda_handler(</text>
+    <text x="660" y="208">event, context):</text>
+    <text x="660" y="232" fill="#5f6b7a"># read bucket, key</text>
+    <text x="660" y="252" fill="#5f6b7a"># do ONE job</text>
+    <text x="660" y="272" fill="#5f6b7a"># write the result</text>
+  </g>
+  <rect x="652" y="318" width="186" height="56" rx="8" fill="#ffffff" stroke="#ed7100" stroke-width="1.5"/>
+  <rect x="646" y="312" width="186" height="56" rx="8" fill="#ffffff" stroke="#ed7100" stroke-width="1.5"/>
+  <rect x="640" y="306" width="186" height="56" rx="8" fill="#ffffff" stroke="#ed7100" stroke-width="2"/>
+  <text x="654" y="330" font-size="14" font-weight="700" fill="#16202c">50 uploads at once</text>
+  <text x="654" y="350" font-size="14" fill="#16202c">→ many runs side by side</text>
+
+  <path d="M872 260 H906" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 4 The result -->
+  <rect x="910" y="110" width="250" height="300" rx="12" fill="#eef4fb" stroke="#2e73b8" stroke-width="2"/>
+  <rect x="910" y="110" width="250" height="48" rx="12" fill="#2e73b8"/>
+  <rect x="910" y="140" width="250" height="18" fill="#2e73b8"/>
+  <text x="926" y="141" font-size="17" font-weight="700" fill="#ffffff">4  The result</text>
+  <rect x="926" y="178" width="218" height="60" rx="8" fill="#ffffff" stroke="#2e73b8" stroke-width="1.5"/>
+  <text x="940" y="202" font-size="14" font-weight="700" fill="#16202c">DynamoDB</text>
+  <text x="940" y="224" font-size="14" fill="#16202c">a new row for the photo</text>
+  <rect x="926" y="250" width="218" height="60" rx="8" fill="#ffffff" stroke="#7aa116" stroke-width="1.5"/>
+  <text x="940" y="274" font-size="14" font-weight="700" fill="#16202c">S3</text>
+  <text x="940" y="296" font-size="14" fill="#16202c">the file moved to photos/</text>
+  <rect x="926" y="322" width="218" height="68" rx="8" fill="#ffffff" stroke="#5f6b7a" stroke-width="1.5"/>
+  <text x="940" y="346" font-size="14" font-weight="700" fill="#16202c">CloudWatch Logs</text>
+  <text x="940" y="370" font-size="13" font-family="Consolas, Menlo, monospace" fill="#16202c">accepted incoming/cat.jpg</text>
+
+  <!-- facts -->
+  <line x1="40" y1="440" x2="1160" y2="440" stroke="#dde2e8" stroke-width="1.5"/>
+  <g font-size="15" fill="#16202c">
+    <circle cx="48" cy="478" r="5" fill="#ed7100"/>
+    <text x="62" y="483">No server to manage</text>
+    <circle cx="258" cy="478" r="5" fill="#ed7100"/>
+    <text x="272" y="483">You pay only while it runs</text>
+    <circle cx="510" cy="478" r="5" fill="#ed7100"/>
+    <text x="524" y="483">At most 15 minutes per run (default timeout 3 s)</text>
+    <circle cx="914" cy="478" r="5" fill="#ed7100"/>
+    <text x="928" y="483">Runs as LabRole in the Learner Lab</text>
+  </g>
+  <text x="40" y="518" font-size="13" fill="#5f6b7a">The real S3 event is longer: the bucket is at event['Records'][0]['s3']['bucket']['name'], the key at ['s3']['object']['key'].</text>
+</svg>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Worked example: the events and Lambda functions of ShopLink, a small online marketplace">
+  <title>Worked example: ShopLink, a small online marketplace</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f6b7a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="700" rx="16" fill="#ffffff"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#16202c">Worked example: ShopLink, a small online marketplace</text>
+  <text x="40" y="82" font-size="16" fill="#5f6b7a">Sellers list items with a photo; buyers browse and order. Each row is one "When ___, then ___" sentence.</text>
+
+  <!-- column headers -->
+  <g font-size="14" font-weight="700" fill="#5f6b7a" letter-spacing="0.5">
+    <text x="40" y="128">WHEN THIS HAPPENS</text>
+    <text x="330" y="128">EVENT SOURCE</text>
+    <text x="620" y="128">FUNCTION</text>
+    <text x="890" y="128">THEN THE RESULT</text>
+  </g>
+  <line x1="40" y1="140" x2="1160" y2="140" stroke="#dde2e8" stroke-width="1.5"/>
+
+  <!-- Row 1 (Now) -->
+  <g>
+    <rect x="40" y="156" width="260" height="66" rx="10" fill="#ffffff" stroke="#16202c" stroke-width="1.5"/>
+    <text x="56" y="184" font-size="15" font-weight="700" fill="#16202c">Seller uploads a photo</text>
+    <text x="56" y="206" font-size="13.5" fill="#5f6b7a">from the "New listing" page</text>
+    <path d="M302 189 H326" stroke="#5f6b7a" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="330" y="156" width="260" height="66" rx="10" fill="#f3f8ec" stroke="#7aa116" stroke-width="2"/>
+    <text x="346" y="184" font-size="15" font-weight="700" fill="#16202c">S3  ObjectCreated:Put</text>
+    <text x="346" y="206" font-size="13.5" font-family="Consolas, Menlo, monospace" fill="#16202c">prefix incoming/</text>
+    <path d="M592 189 H616" stroke="#5f6b7a" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="620" y="156" width="250" height="66" rx="10" fill="#fdf3ea" stroke="#ed7100" stroke-width="2"/>
+    <text x="636" y="184" font-size="14.5" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#16202c">shop-check-photo</text>
+    <text x="636" y="206" font-size="13.5" fill="#5f6b7a">checks type and size</text>
+    <path d="M872 189 H886" stroke="#5f6b7a" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="890" y="156" width="270" height="66" rx="10" fill="#ffffff" stroke="#7aa116" stroke-width="1.5"/>
+    <text x="906" y="184" font-size="14.5" fill="#16202c">moved to <tspan font-family="Consolas, Menlo, monospace">photos/</tspan> or</text>
+    <text x="906" y="206" font-size="14.5" font-family="Consolas, Menlo, monospace" fill="#16202c">rejected/<tspan font-family="Segoe UI, Helvetica, Arial, sans-serif">, one log line</tspan></text>
+  </g>
+
+  <!-- chain arrow from row 1 result to row 2 source -->
+  <path d="M1020 224 V236 H460 V250" fill="none" stroke="#7aa116" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="476" y="250" font-size="12.5" fill="#4d6b0e">the copy into photos/ is itself an event</text>
+
+  <!-- Row 2 (Now) -->
+  <g>
+    <rect x="40" y="254" width="260" height="66" rx="10" fill="#ffffff" stroke="#16202c" stroke-width="1.5"/>
+    <text x="56" y="282" font-size="15" font-weight="700" fill="#16202c">A photo is accepted</text>
+    <text x="56" y="304" font-size="13.5" fill="#5f6b7a">it lands in photos/</text>
+    <path d="M302 287 H326" stroke="#5f6b7a" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="330" y="254" width="260" height="66" rx="10" fill="#f3f8ec" stroke="#7aa116" stroke-width="2"/>
+    <text x="346" y="282" font-size="15" font-weight="700" fill="#16202c">S3  ObjectCreated (all)</text>
+    <text x="346" y="304" font-size="13.5" font-family="Consolas, Menlo, monospace" fill="#16202c">prefix photos/</text>
+    <path d="M592 287 H616" stroke="#5f6b7a" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="620" y="254" width="250" height="66" rx="10" fill="#fdf3ea" stroke="#ed7100" stroke-width="2"/>
+    <text x="636" y="282" font-size="14.5" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#16202c">shop-record-photo</text>
+    <text x="636" y="304" font-size="13.5" fill="#5f6b7a">links photo to listing</text>
+    <path d="M872 287 H886" stroke="#5f6b7a" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="890" y="254" width="270" height="66" rx="10" fill="#ffffff" stroke="#2e73b8" stroke-width="1.5"/>
+    <text x="906" y="282" font-size="14.5" fill="#16202c">DynamoDB <tspan font-family="Consolas, Menlo, monospace">shop-listings</tspan>:</text>
+    <text x="906" y="304" font-size="14.5" fill="#16202c">the listing row gets its photo</text>
+  </g>
+
+  <!-- Row 3 (Now) -->
+  <g>
+    <rect x="40" y="340" width="260" height="66" rx="10" fill="#ffffff" stroke="#16202c" stroke-width="1.5"/>
+    <text x="56" y="368" font-size="15" font-weight="700" fill="#16202c">Seller deletes a photo</text>
+    <text x="56" y="390" font-size="13.5" fill="#5f6b7a">or the listing is sold</text>
+    <path d="M302 373 H326" stroke="#5f6b7a" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="330" y="340" width="260" height="66" rx="10" fill="#f3f8ec" stroke="#7aa116" stroke-width="2"/>
+    <text x="346" y="368" font-size="15" font-weight="700" fill="#16202c">S3  ObjectRemoved:Delete</text>
+    <text x="346" y="390" font-size="13.5" font-family="Consolas, Menlo, monospace" fill="#16202c">prefix photos/</text>
+    <path d="M592 373 H616" stroke="#5f6b7a" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="620" y="340" width="250" height="66" rx="10" fill="#fdf3ea" stroke="#ed7100" stroke-width="2"/>
+    <text x="636" y="368" font-size="14.5" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#16202c">shop-clean-photo</text>
+    <text x="636" y="390" font-size="13.5" fill="#5f6b7a">removes the link</text>
+    <path d="M872 373 H886" stroke="#5f6b7a" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="890" y="340" width="270" height="66" rx="10" fill="#ffffff" stroke="#2e73b8" stroke-width="1.5"/>
+    <text x="906" y="368" font-size="14.5" fill="#16202c">DynamoDB: the listing row</text>
+    <text x="906" y="390" font-size="14.5" fill="#16202c">no longer shows the photo</text>
+  </g>
+
+  <!-- Later rows -->
+  <g opacity="0.75">
+    <rect x="40" y="426" width="260" height="66" rx="10" fill="#ffffff" stroke="#8a95a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="56" y="454" font-size="15" font-weight="700" fill="#16202c">Buyer places an order</text>
+    <text x="56" y="476" font-size="13.5" fill="#5f6b7a">presses "Buy"</text>
+    <path d="M302 459 H326" stroke="#8a95a3" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="330" y="426" width="260" height="66" rx="10" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="346" y="454" font-size="15" font-weight="700" fill="#16202c">API request</text>
+    <text x="346" y="476" font-size="13.5" fill="#5f6b7a">API Gateway (Lab 7)</text>
+    <path d="M592 459 H616" stroke="#8a95a3" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="620" y="426" width="250" height="66" rx="10" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="636" y="454" font-size="14.5" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#16202c">shop-create-order</text>
+    <text x="636" y="476" font-size="13.5" fill="#5f6b7a">saves the order</text>
+    <path d="M872 459 H886" stroke="#8a95a3" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="890" y="426" width="270" height="66" rx="10" fill="#ffffff" stroke="#8a95a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="906" y="454" font-size="14.5" fill="#16202c">DynamoDB: a new order row,</text>
+    <text x="906" y="476" font-size="14.5" fill="#16202c">the buyer sees "Order placed"</text>
+
+    <rect x="40" y="512" width="260" height="66" rx="10" fill="#ffffff" stroke="#8a95a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="56" y="540" font-size="15" font-weight="700" fill="#16202c">Every night at 00:00</text>
+    <text x="56" y="562" font-size="13.5" fill="#5f6b7a">nobody clicks anything</text>
+    <path d="M302 545 H326" stroke="#8a95a3" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="330" y="512" width="260" height="66" rx="10" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="346" y="540" font-size="15" font-weight="700" fill="#16202c">Schedule</text>
+    <text x="346" y="562" font-size="13.5" fill="#5f6b7a">not covered yet</text>
+    <path d="M592 545 H616" stroke="#8a95a3" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="620" y="512" width="250" height="66" rx="10" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="636" y="540" font-size="14.5" font-weight="700" font-family="Consolas, Menlo, monospace" fill="#16202c">shop-count-listings</text>
+    <text x="636" y="562" font-size="13.5" fill="#5f6b7a">counts new listings</text>
+    <path d="M872 545 H886" stroke="#8a95a3" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="890" y="512" width="270" height="66" rx="10" fill="#ffffff" stroke="#8a95a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="906" y="540" font-size="14.5" fill="#16202c">a daily report file in S3</text>
+    <text x="906" y="562" font-size="14.5" fill="#5f6b7a">for the admin</text>
+  </g>
+
+  <!-- Now / Later badges -->
+  <g font-size="11.5" font-weight="700" letter-spacing="0.6">
+    <rect x="248" y="162" width="44" height="20" rx="10" fill="#7aa116"/><text x="270" y="176" text-anchor="middle" fill="#ffffff">NOW</text>
+    <rect x="248" y="260" width="44" height="20" rx="10" fill="#7aa116"/><text x="270" y="274" text-anchor="middle" fill="#ffffff">NOW</text>
+    <rect x="248" y="346" width="44" height="20" rx="10" fill="#7aa116"/><text x="270" y="360" text-anchor="middle" fill="#ffffff">NOW</text>
+    <rect x="238" y="432" width="54" height="20" rx="10" fill="#8a95a3"/><text x="265" y="446" text-anchor="middle" fill="#ffffff">LATER</text>
+    <rect x="238" y="518" width="54" height="20" rx="10" fill="#8a95a3"/><text x="265" y="532" text-anchor="middle" fill="#ffffff">LATER</text>
+  </g>
+
+  <!-- not a Lambda job -->
+  <rect x="40" y="600" width="1120" height="74" rx="10" fill="#fff6e5" stroke="#d99a00" stroke-width="1.5"/>
+  <text x="58" y="630" font-size="15" font-weight="700" fill="#16202c">Not a job for an S3-triggered function: showing a product page.</text>
+  <text x="58" y="654" font-size="14.5" fill="#16202c">The buyer is waiting for that page, so the web app on EC2 behind the load balancer answers it. Background work after an upload goes to Lambda.</text>
+</svg>
