@@ -29,6 +29,9 @@ Three to five user stories. Each one must work end to end in the demo.
 
 ## 3. Architecture
 
+<!-- Required: replace YOUR_ARCHBOARD_SHARE_URL with the link from Share > Create read-only link > Copy link. Keep both lines below. -->
+[Explore the architecture in Archboard](YOUR_ARCHBOARD_SHARE_URL)
+
 ![Architecture diagram](../architecture/architecture.svg)
 
 ### How a request moves through it
@@ -110,6 +113,7 @@ One suggestion an AI tool gave the team and how you checked it.
 
 ## Before the leader sends
 
+- [ ] The read-only Archboard link opens in a private window without signing in and shows the same version as the SVG.
 - [ ] The diagram was exported from the editor with **Export SVG picture** and is at `docs/architecture/architecture.svg`.
 - [ ] The SVG reopens in Archboard with editable blocks. The network, compute, data and event paths match our report.
 - [ ] GitHub shows the diagram and cost screenshot. Explore the diagram opens in the course workspace.
