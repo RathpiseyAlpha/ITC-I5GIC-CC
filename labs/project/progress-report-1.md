@@ -39,7 +39,9 @@ List the minimum user stories from your proposal. Status is one of: Not started,
 
 ## 4. Architecture now
 
-![Current architecture diagram](images/01-architecture.png)
+![Current architecture diagram](../architecture/architecture.svg)
+
+This is the diagram file from Task 1. Bring it up to date in the editor first (open `docs/architecture/architecture.svg`, change it, export it again with **File → Export SVG picture**). The send pins the commit, so the proposal keeps the diagram as it was then.
 
 What changed since the proposal, and why. Write "No change" if nothing changed.
 
