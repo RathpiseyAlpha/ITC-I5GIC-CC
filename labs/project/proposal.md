@@ -1,27 +1,34 @@
-# Capstone Task 1: Proposal and architecture design
+# Task 1: Project proposal and architecture design
 
-A team report in two parts:
+Write a two- to three-page proposal for your capstone app. Explain the problem, the users, the features you can demonstrate and your stretch goals. Trace one user action through the architecture. Justify each AWS service, estimate the monthly cost and identify who owns each part. Finish with the main risks and your plan for the next milestone.
 
-- **Part A: read first.** How to design your architecture in the Archboard editor, how to keep the diagram in your repository, and how to show it in a Markdown report. Do not copy it.
-- **Part B: the report.** Copy everything under the Part B heading to `docs/proposal/proposal.md` in your **team repository**. The diagram goes in `docs/architecture/architecture.svg` and any other picture in `docs/proposal/images/`. Push through a pull request that another member reviews and merges. On the course website, open **Team → Milestones → Task 1**, press **Check the repository** and fix anything marked **Fix**. Then the team leader presses **Send**. The send records the repository's latest commit, so merge everything before the leader sends.
+## Start here
 
-Task 1 is the Week 12 proposal from the capstone brief, in two or three pages. The diagram and the reasons for it matter more than the length.
+1. The leader registers the team’s GitHub repository in **Team → Workspace**. Check the deadline in **Team → Milestones**.
+2. Create a branch called `proposal` from the latest default branch. Download the **[proposal template](proposal-template.md)** and save it as `docs/proposal/proposal.md`. Replace the prompts with your team’s answers. Keep the two image lines.
+3. [Open Archboard, the system design editor](https://archboard.rathpisey.site/app/). Draw your app, export the SVG and reopen it to check that you can still edit the blocks. Follow A3–A4 below.
+4. Add the pricing screenshot. Commit all three files, push the branch and open a pull request. Ask another member to review it, then merge it into the default branch.
+5. In **Team → Milestones → Task 1**, choose **Check the repository**. Once both files show **Ready**, the leader chooses **Send**. The site records the latest commit. A push alone does not submit your work.
 
----
+Use these exact names and letter case, starting at the root of your team repository.
 
-# Part A: Read first
+```text
+docs/
+├── architecture/
+│   └── architecture.svg           ← editable Archboard export
+└── proposal/
+    ├── proposal.md                ← completed template
+    └── images/
+        └── 01-cost-estimate.png   ← AWS Pricing Calculator screenshot
+```
 
-## A1. Why the diagram is a file in your repository
+## A1. How Archboard connects to your report
 
-The architecture diagram is not a picture you draw once for the report. It is the plan your team builds from, and it changes as you build: every progress report and the final README show its current state. So you keep it the way you keep code, as a file in Git:
+Archboard puts the picture and its editable blocks, zones and connections in one SVG file. GitHub displays the picture. The course website reads the same SVG and lets your team explore it. You can work without signing in. Keep the exported file in Git so everyone can reopen the same version.
 
-- **One file is both the picture and the diagram.** The editor exports an SVG picture that also carries the diagram inside it. GitHub, VS Code and the course website show it as a picture, and the editor opens the same file again so you can keep editing.
-- **Git keeps every version.** Each send pins a commit, so the course website can show the diagram exactly as it was when you sent Task 1, even after you change it.
-- **Anyone in the team can open it.** The editor needs no account. Your work in the editor stays in that browser only, so the file in the repository is the team's real copy.
+## A2. Worked example — ShopLink
 
-## A2. A worked example: ShopLink
-
-ShopLink is the small marketplace from the Lambda plan. Its team drew this diagram in the editor and saved it as `docs/architecture/architecture.svg`. The picture below is that file. Open it in the editor (A5) to see how it is made.
+ShopLink is the small marketplace from the Lambda plan. Its team drew this diagram in the editor and saved it as `docs/architecture/architecture.svg`. To inspect the example, [download the ShopLink SVG](figures/shoplink-architecture.svg), then choose **File → Open a file (JSON or SVG)…** in Archboard. Use your own design for the submission.
 
 ![ShopLink's architecture, drawn in the Archboard editor](figures/shoplink-architecture.svg)
 
@@ -34,7 +41,7 @@ What the diagram makes clear at a glance:
 
 ## A3. Draw your architecture
 
-1. Open the editor at <https://archboard.rathpisey.site/app/>. It starts with a sample diagram: choose **File → Blank** (under "New from template") for an empty canvas, or start from **3-tier web app** and change it.
+1. Open [Archboard](https://archboard.rathpisey.site/app/). Export any work you want to keep first. Then choose **File → Blank** (under "New from template") for an empty canvas, or start from **3-tier web app** and change it.
 2. Type your app's name in the title box at the top.
 3. **Zones first.** From **Zones** in the list on the left, add a **Network** (your VPC), two **Failure zones** (your two Availability Zones) inside it, then a **Public subnet** and a **Private subnet** inside each Availability Zone. Drag a zone by its name tab; whatever is inside moves with it.
 4. **Blocks.** Type a service in **Search technologies** (for example `EC2`, `DynamoDB` or `Lambda`) and drag it onto the canvas, into the zone where it runs. Select a block to rename it. Its **Technology** setting shows which AWS service it is.
@@ -57,7 +64,8 @@ Your diagram must show at least:
 
 1. In the editor, choose **File → Export SVG picture**. Your browser downloads a `.svg` file named after the diagram.
 2. Rename it `architecture.svg` and put it in `docs/architecture/` in your team repository.
-3. In `docs/proposal/proposal.md`, show it with a normal Markdown picture. The path is relative to the report:
+3. Choose **File → Open a file (JSON or SVG)…** and select the saved SVG. Click a block and check its name and technology. If you see an error, export it again from the original diagram. Converting a screenshot to SVG loses the editable data.
+4. Keep this line in section 3 of `docs/proposal/proposal.md`. The `..` moves up from `docs/proposal/` to `docs/`, then the link enters `architecture/`.
 
    ```markdown
    ![Architecture diagram](../architecture/architecture.svg)
@@ -69,7 +77,7 @@ Your diagram must show at least:
    ![Architecture diagram](docs/architecture/architecture.svg)
    ```
 
-4. Commit, push, and open the file on GitHub: the picture shows in the report. On the course website, the **Workspace** tab shows it too, with **Explore the diagram** to turn it and zoom in.
+5. Open the completed report on GitHub. Check that both images appear. After merging, open **Team → Workspace → Collect now**, select `docs/proposal/proposal.md` and choose **Explore the diagram** to pan, zoom or rotate the read-only view.
 
 Use **Export SVG picture**, not **Export PNG picture**: a PNG is only a picture and cannot be opened in the editor again. The course website's check marks a PNG or a hand-drawn SVG as **Fix**.
 
@@ -80,7 +88,7 @@ Use **Export SVG picture**, not **Export PNG picture**: a PNG is only a picture 
 3. Change it, then **File → Export SVG picture** again and replace the file with the same name.
 4. Commit with a message that says what changed ("Add the CloudFront distribution"), push, open a pull request.
 
-**One member changes the diagram at a time.** Git cannot merge two versions of a picture: if two members change it on two branches, one change is lost. The member who owns the diagram (usually Infrastructure, see the roles in the brief) makes the changes, and the others ask for them in the pull request or in the weekly update.
+**One member edits the SVG at a time.** Start from the latest merged version to avoid overwriting another member’s changes.
 
 ## A6. Before the leader sends
 
@@ -91,7 +99,7 @@ On the course website, open **Team → Milestones → Task 1** and press **Check
 | `docs/proposal/proposal.md` | It is there, it shows the diagram, and every picture it shows is in the repository |
 | `docs/architecture/architecture.svg` | It was exported by the editor (it carries the diagram) and has blocks in it |
 
-Names must match exactly, letter case too (`Proposal.md` is not `proposal.md`). Fix what the check marks **Fix** or **Check**, push, and check again. When everything is **Ready**, the leader presses **Send**. The check is repeated at the commit the send pins and kept with the send. A send can be replaced by a new version until the milestone is marked.
+Names must match exactly, letter case too (`Proposal.md` is not `proposal.md`). Fix what the check marks **Fix** or **Check**, push, and check again. When everything is **Ready**, the leader presses **Send**. The check is repeated at the commit the send pins and kept with the send. Open the submitted version and check its commit and report. If you submitted an earlier file upload, check the new repository version and send it before the deadline. Earlier versions stay on record.
 
 ## A7. Naming rules
 
@@ -104,124 +112,3 @@ Use these names everywhere: in the diagram, in the console and in Git. `<N>` is 
 | The diagram | `docs/architecture/architecture.svg` | |
 | The report | `docs/proposal/proposal.md`, its pictures in `docs/proposal/images/` | `docs/proposal/images/01-cost-estimate.png` |
 | Git branch | `proposal` | |
-
----
-
-# Part B: The report (copy from here)
-
-# Proposal and Architecture Design
-
-- **Team:** (for example Team 3)
-- **App name:**
-- **Team repository URL:**
-- **Report written by:**
-- **Date:**
-
-## 1. The problem and the users
-
-Three to five sentences: what problem the app solves, who uses it, and why it should run in the cloud rather than on one computer.
-
-## 2. Features
-
-### Minimum features (we commit to these)
-
-Three to five user stories. Each one must work end to end in the demo.
-
-| # | User story | How we will show it works in the demo |
-|---|---|---|
-| 1 | As a ___, I want to ___ so that ___. | |
-| 2 | | |
-| 3 | | |
-
-### Stretch goals (only after the minimum works)
-
--
--
-
-## 3. Architecture
-
-![Architecture diagram](../architecture/architecture.svg)
-
-### How a request moves through it
-
-Follow user story 1 through the diagram, one step per line, using the block names.
-
-1. The user's browser sends ___ to `team<N>-___`.
-2.
-3.
-
-### Design decisions
-
-At least three decisions. For each: what you chose, why, and what you give up.
-
-| Decision | Why | What we give up |
-|---|---|---|
-| Two Availability Zones | | |
-| The database in private subnets | | |
-| | | |
-
-### If one Availability Zone fails
-
-Two or three sentences: what in your diagram stops working, and what keeps running.
-
-## 4. AWS services
-
-One row per AWS service in the diagram.
-
-| Service | Block name(s) in the diagram | What it does in our app | Why this service (one line) |
-|---|---|---|---|
-| | | | |
-
-## 5. Cost estimate
-
-Make the estimate in the AWS Pricing Calculator (Lab 8) for **one month** of the demo setup, in `us-east-1`.
-
-- **Shared link to the estimate:**
-- **Monthly total (USD):**
-- **The three most expensive items:**
-
-| Item | Settings | Monthly cost (USD) |
-|---|---|---|
-| | | |
-
-![Pricing Calculator estimate summary](images/01-cost-estimate.png)
-
-Each Learner Lab account has 50 USD. Which resources must you delete or stop at the end of every session to stay within it?
-
-## 6. Team and roles
-
-| Member | Student ID | Role | Owns in the diagram | Backup for |
-|---|---|---|---|---|
-| | | Infrastructure | VPC, subnets, load balancer, instances | |
-| | | Backend | API, database, Lambda function | |
-| | | Frontend | Website, how it calls the API | |
-| | | Quality and documents | The diagram file, README, this report | |
-
-## 7. Risks
-
-Something that could stop you from finishing, for example a service the Learner Lab does not allow, or a part only one member understands.
-
-| Risk | What we will do if it happens |
-|---|---|
-| | |
-
-## 8. Plan until the next milestone
-
-| Task | Owner | Done when | Due |
-|---|---|---|---|
-| | | | |
-
-## AI note (optional)
-
-One suggestion an AI tool gave the team and how you checked it.
-
----
-
-## Before the leader sends
-
-- [ ] The diagram was exported from the editor with **Export SVG picture** and is at `docs/architecture/architecture.svg`.
-- [ ] The diagram shows everything in the table in A3, and every block is named by the naming rules.
-- [ ] The report and the diagram show on GitHub.
-- [ ] **Check the repository** on the course website shows every file as **Ready**.
-- [ ] Every member has read this report and agrees with it.
-- [ ] Everything is merged and pushed: the send pins the latest commit.
