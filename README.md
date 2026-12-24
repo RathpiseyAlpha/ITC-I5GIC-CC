@@ -38,6 +38,7 @@ The weekly lecture slides as PDF. Week 8 has no lecture, but includes **Lab 6 �
 | 7 | Databases — **Lab 5: AWS Databases** | [Week-07.pdf](slides/Week-07.pdf) |
 | 8 | No lecture — **Lab 6: S3 Events and AWS Lambda** | — |
 | 9 | Serverless and microservices — **Lab 7: API Gateway and DynamoDB** | [Week-09.pdf](slides/Week-09.pdf) |
+| 9 | Kubernetes and the game *Race day* (interactive on the course site: **Course → Week 9 → Teaching mode**) | [Kubernetes.pdf](slides/Kubernetes.pdf) |
 | 10 | Security and AWS IAM | [Week-10.pdf](slides/Week-10.pdf) |
 | 11 | Cost management | [Week-11.pdf](slides/Week-11.pdf) |
 | 12 | DevOps and Infrastructure as Code | [Week-12.pdf](slides/Week-12.pdf) |
