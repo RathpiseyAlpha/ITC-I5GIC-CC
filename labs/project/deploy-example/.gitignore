@@ -1,0 +1,8 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.zip
+.env
+*.pem
+__pycache__/

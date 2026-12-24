@@ -45,6 +45,19 @@ The weekly lecture slides as PDF. Week 8 has no lecture, but includes **Lab 6 �
 | 13 | AI/ML services in the cloud | [Week-13.pdf](slides/Week-13.pdf) |
 | 14 | Starting your cloud journey | [Week-14.pdf](slides/Week-14.pdf) |
 | — | Capstone project brief | [Capstone-Project.pdf](slides/Capstone-Project.pdf) |
+| — | Capstone: from design to demo (interactive on the course site: **Course → Capstone Project → Teaching mode**) | [Capstone-Lesson.pdf](slides/Capstone-Lesson.pdf) |
+
+## 🏗️ Capstone project
+
+The deadlines are on the course site, in **Team → Milestones**.
+
+| Milestone | Guide |
+|---|---|
+| Task 1: Proposal and architecture design | [Proposal](labs/project/proposal.md) |
+| Progress report 1: the core works | [Report 1](labs/project/progress-report-1.md) |
+| Progress report 2: the app is deployed | [Report 2](labs/project/progress-report-2.md) · [Deploy your app](labs/project/deploy.md) · [Example files](labs/project/deploy-example) |
+| Progress report 3: rebuilt, tested and frozen | [Report 3](labs/project/progress-report-3.md) · [Deployment guide template](labs/project/deployment-guide-template.md) |
+| Final submission and demo video | [Final submission](labs/project/final-submission.md) · [Record your video](labs/project/video.md) |
 
 ## 📅 Weekly lab index
 

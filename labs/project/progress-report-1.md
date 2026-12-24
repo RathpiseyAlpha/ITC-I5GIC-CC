@@ -1,8 +1,14 @@
-# Capstone Progress Report 1
+# Capstone Progress Report 1: the core works
 
-Copy this template to `docs/progress/report-1.md` in your **team repository**. Put the screenshots in `docs/progress/images/` with the file names below. Commit and push. Then the team leader opens **Team → Milestones → Progress report 1** on the course website, attaches `report-1.md` and sends it. The send also records the repository's latest commit, so push everything before the leader sends.
+**What this report proves:** your most important user story works, and the first tiers of your design run on AWS.
 
-This report covers the work from the proposal (Week 12) to the end of Week 13. It does not replace the weekly updates (Done, Next, Blocked) on the Team page: keep posting those.
+1. Copy this template to `docs/progress/report-1.md` in your **team repository**. Put the screenshots in `docs/progress/images/` with the file names below.
+2. Work on a branch, open a pull request, and let another member review and merge it.
+3. In **Team → Milestones → Progress report 1**, choose **Check the repository**. When both files show **Ready**, the leader chooses **Send**. The site records the latest commit. A push alone does not submit your work.
+
+This report covers the work since the proposal. It does not replace the weekly updates (Done, Next, Blocked) on the Team page: keep posting those.
+
+You may still build by hand in the console for this report. From report 2 on, the system comes from Terraform (see the [deployment guide](deploy.md)).
 
 - **Team:** (for example Team 3)
 - **Project name:**
@@ -87,7 +93,7 @@ One screenshot for each item. Under each screenshot, write one or two sentences:
 
 ## 7. Build steps
 
-Everything is built by hand in the console, so `docs/build-steps.md` must let any member rebuild the system: one section per resource, in order, with its name and every setting that is not the default.
+Whatever you built by hand in the console goes into `docs/build-steps.md`, so that any member can rebuild it: one section per resource, in order, with its name and every setting that is not the default. For report 2 you turn these steps into Terraform files.
 
 - **Resources built but not yet in the build steps:**
 - **Last rebuild of a tier from the build steps alone:** tier ____, date ____, done by ____, took ____ minutes.
@@ -164,5 +170,5 @@ One suggestion an AI tool gave the team and how you checked it.
 
 - [ ] Every member has read this report and agrees with it.
 - [ ] Every image shows in the Workspace tab of the course website (file names exactly as above).
-- [ ] Everything is pushed: the send pins the latest commit.
+- [ ] The pull request is merged, and **Check the repository** shows both files as **Ready**. The send pins the latest commit.
 - [ ] The shutdown list was run after the screenshots were taken.
