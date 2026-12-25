@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tickets-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: tickets-web}
+  template:
+    metadata:
+      labels: {app: tickets-web}
+    spec:
+      containers:
+        - name: tickets-web
+          image: tickets-web:v1
+          ports:
+            - containerPort: 80
+          env:
+            - name: STUDENT_ID
+              value: "YOUR_ID"
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+            - name: TEAM_CODE
+              value: "none"
+          readinessProbe:
+            httpGet: {path: /whoami, port: 80}
+          lifecycle:
+            preStop: {sleep: {seconds: 3}}

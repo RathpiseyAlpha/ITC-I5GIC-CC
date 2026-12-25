@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#232f3e">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#232f3e"/></marker></defs>
+<rect width="1080" height="520" fill="#fff"/>
+<text x="20" y="30" font-size="18" font-weight="bold">Part 1: your computer</text>
+<rect x="20" y="45" width="370" height="455" fill="none" stroke="#1d63ed" stroke-width="2"/>
+<text x="34" y="70" fill="#1d63ed" font-weight="bold">Docker Desktop</text>
+<rect x="110" y="88" width="190" height="42" fill="#fff" stroke="#232f3e"/><text x="205" y="114" text-anchor="middle">Browser: localhost:8080</text>
+<rect x="40" y="165" width="330" height="225" fill="#eef3fe" stroke="#326ce5" stroke-width="2"/><text x="54" y="188" fill="#326ce5" font-weight="bold">Kubernetes cluster</text><text x="356" y="188" text-anchor="end" fill="#326ce5">1 node</text>
+<rect x="120" y="203" width="170" height="42" fill="#fff" stroke="#326ce5" stroke-width="2"/><text x="205" y="229" text-anchor="middle">Service tickets-web</text>
+<g fill="#326ce5"><rect x="60" y="300" width="80" height="46" rx="6"/><rect x="165" y="300" width="80" height="46" rx="6"/><rect x="270" y="300" width="80" height="46" rx="6"/></g>
+<g fill="#fff" text-anchor="middle"><text x="100" y="328">Pod</text><text x="205" y="328">Pod</text><text x="310" y="328">Pod</text></g>
+<text x="205" y="374" text-anchor="middle">Deployment tickets-web</text>
+<rect x="110" y="435" width="190" height="42" fill="#fff" stroke="#232f3e"/><text x="205" y="461" text-anchor="middle">Image tickets-web:v1, v2</text>
+<g stroke="#232f3e" stroke-width="1.6" marker-end="url(#a)"><path d="M205 130V201"/><path d="M205 245L102 298"/><path d="M205 245V298"/><path d="M205 245L308 298"/><path d="M205 435V392"/></g>
+<text x="430" y="30" font-size="18" font-weight="bold">Part 2: AWS, with the same YAML files</text>
+<rect x="430" y="45" width="630" height="455" fill="none" stroke="#232f3e" stroke-width="2"/><text x="444" y="70" font-weight="bold">AWS Cloud, us-east-1</text>
+<rect x="450" y="165" width="165" height="70" fill="#fff" stroke="#ed7100" stroke-width="2"/><text x="532" y="195" text-anchor="middle" font-weight="bold">CloudShell</text><text x="532" y="217" text-anchor="middle">docker, kubectl</text>
+<rect x="450" y="320" width="165" height="70" fill="#fff" stroke="#ed7100" stroke-width="2"/><text x="532" y="350" text-anchor="middle" font-weight="bold">Amazon ECR</text><text x="532" y="372" text-anchor="middle">tickets-web:v2</text>
+<rect x="650" y="85" width="395" height="400" fill="none" stroke="#248814" stroke-width="2"/><text x="664" y="108" fill="#248814" font-weight="bold">Default VPC</text>
+<rect x="775" y="92" width="210" height="42" fill="#fff" stroke="#8c4fff" stroke-width="2"/><text x="880" y="118" text-anchor="middle">Load balancer, port 8080</text>
+<rect x="668" y="165" width="360" height="300" fill="#eef3fe" stroke="#326ce5" stroke-width="2"/><text x="682" y="188" fill="#326ce5" font-weight="bold">EKS cluster tickets-eks</text>
+<rect x="765" y="203" width="170" height="42" fill="#fff" stroke="#326ce5" stroke-width="2"/><text x="850" y="229" text-anchor="middle">Service tickets-web</text>
+<g fill="#fff" stroke="#147eba" stroke-width="1.6" stroke-dasharray="5 4"><rect x="684" y="285" width="158" height="165"/><rect x="856" y="285" width="158" height="165"/></g>
+<g fill="#147eba" text-anchor="middle"><text x="763" y="306">Node, us-east-1a</text><text x="935" y="306">Node, us-east-1b</text></g>
+<g fill="#326ce5"><rect x="723" y="325" width="80" height="42" rx="6"/><rect x="723" y="385" width="80" height="42" rx="6"/><rect x="895" y="325" width="80" height="42" rx="6"/></g>
+<g fill="#fff" text-anchor="middle"><text x="763" y="351">Pod</text><text x="763" y="411">Pod</text><text x="935" y="351">Pod</text></g>
+<g stroke="#232f3e" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M850 134V201"/><path d="M850 245L765 283"/><path d="M850 245L933 283"/><path d="M532 235V318"/><path d="M615 355H682"/><path d="M615 200H666"/></g>
+<text x="542" y="283">push</text><text x="622" y="345">pull</text><text x="619" y="190" font-size="13">apply</text>
+</svg>

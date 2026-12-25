@@ -18,6 +18,7 @@ Start with the [student setup](SETUP.md): it explains the AWS Academy Learner La
 | 9 | Getting started with Amazon ECS | ECR, ECS on Fargate, ALB, Cloud9 | [Instruction](lab9/lab9-instruction.md) · [Report](lab9/README.md) | 6 |
 | 10 | Provisioning AWS with infrastructure as code | CloudFormation, Terraform | [Instruction](lab10/lab10-instruction.md) · [Report](lab10/README.md) | 16 |
 | 11 | CI/CD with AWS CodePipeline | CodePipeline, CodeBuild, CodeDeploy, GitHub | [Instruction](lab11/lab11-instruction.md) · [Report](lab11/README.md) | 6 |
+| – | Kubernetes: from your computer to Amazon EKS | Docker Desktop, EKS, ECR, Elastic Load Balancing, CloudShell | [Instruction](kubernetes/kubernetes-instruction.md) · [Report](kubernetes/README.md) | 9 |
 
 If you submitted using the earlier numbering, temporarily rename your AWS Databases folder from `lab7/` to `databases-temp/` if it exists. Then move API Gateway from `lab6/` to `lab7/`, move Lambda from `lab5/` to `lab6/`, and rename `databases-temp/` to `lab5/`. Keep the reports and screenshots with their labs.
 
@@ -54,9 +55,10 @@ cc-gic-YOUR_ID/
     ├── lab3-challenge/
     ├── lab4/
     ├── lab5/ … lab11/
+    └── kubernetes/
 ```
 
-- One folder per lab, named exactly `labN` (and `lab3-challenge`).
+- One folder per lab, named exactly `labN` (and `lab3-challenge`, `kubernetes`).
 - Screenshots in `images/`, PNG, with the file names the lab gives. Every console screenshot shows your Learner Lab user name.
 - Commit message: `Lab N: <short description>`.
 - Never commit keys (`*.pem`), AWS credentials, or Terraform state files.

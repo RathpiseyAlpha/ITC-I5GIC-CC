@@ -1,0 +1,16 @@
+server {
+    listen 80;
+
+    location / {
+        default_type text/html;
+        return 200 '<body style="font-family:sans-serif;margin:0;font-size:20px;line-height:1.8">
+<h1 style="background:#1d4ed8;color:white;margin:0;padding:20px">Campus Tickets v1</h1>
+<p style="padding:0 20px"><b>Student ID:</b> ${STUDENT_ID}<br><b>Pod:</b> ${POD_NAME}<br><b>Node:</b> ${NODE_NAME}</p>
+</body>';
+    }
+
+    location /whoami {
+        default_type text/plain;
+        return 200 "v1 | ${STUDENT_ID} | ${POD_NAME} | ${NODE_NAME} | ${TEAM_CODE}\n";
+    }
+}

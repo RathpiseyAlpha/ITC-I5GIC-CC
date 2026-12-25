@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tickets-web
+spec:
+  type: LoadBalancer
+  selector:
+    app: tickets-web
+  ports:
+    - port: 8080
+      targetPort: 80

@@ -94,6 +94,7 @@ Every lab is done individually in your own **AWS Academy Learner Lab**. Start wi
 | 9 | Getting started with Amazon ECS | [Instructions](labs/lab9/lab9-instruction.md) |
 | 10 | Provisioning AWS with CloudFormation and Terraform | [Instructions](labs/lab10/lab10-instruction.md) |
 | 11 | CI/CD with AWS CodePipeline | [Instructions](labs/lab11/lab11-instruction.md) |
+| – | Kubernetes: from your computer to Amazon EKS | [Instructions](labs/kubernetes/kubernetes-instruction.md) |
 
 ## 🚀 Getting Started for Students
 
