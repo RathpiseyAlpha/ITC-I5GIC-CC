@@ -101,7 +101,7 @@ docker-desktop   Ready    control-plane   7s    v1.36.1
 
 ## Task 2: Build the Application Image
 
-The application is one small web page served by **NGINX**. It shows which pod and which node answered. You create four short files in this lab. If you need to compare yours, the originals are in [files/](files/).
+The application is one small web page served by **NGINX**. It shows which pod and which node answered. You create four short files in this lab. If you need to compare yours, the originals are [Dockerfile](files/app/Dockerfile), [default.conf.template](files/app/default.conf.template), [deployment.yaml](files/k8s/deployment.yaml) and [service.yaml](files/k8s/service.yaml).
 
 - Create the lab folders:
 

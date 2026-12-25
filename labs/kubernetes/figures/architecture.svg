@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#232f3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#232f3e">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#232f3e"/></marker></defs>
 <rect width="1080" height="520" fill="#fff"/>
 <text x="20" y="30" font-size="18" font-weight="bold">Part 1: your computer</text>
